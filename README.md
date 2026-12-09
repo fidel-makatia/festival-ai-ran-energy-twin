@@ -211,7 +211,7 @@ next to this repo:
 
 ```powershell
 python 10_video/prep_video_data.py   # replays the predictive AI on a held-out day, crowd-density frames
-& "C:\Program Files\Blender Foundation\Blender 5.2blender.exe" -b -P 10_video/make_clip_real.py -- --pct 67 --samples 20 --fstep 2
+& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P 10_video/make_clip_real.py -- --pct 67 --samples 20 --fstep 2
 python 10_video/composite.py         # captions + encode
 ```
 
