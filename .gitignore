@@ -9,3 +9,6 @@ __pycache__/
 *.blend1
 10_video/renders*/
 10_video/out*/
+10_video/crowd/
+10_video/renders/
+10_video/*.mp4
