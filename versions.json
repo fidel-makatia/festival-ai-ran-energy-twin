@@ -1,0 +1,21 @@
+{
+  "python": "3.12.6",
+  "os": "Windows-11-10.0.26300-SP0",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU, 597.01, 8188 MiB",
+  "torch_cuda": "12.4",
+  "packages": {
+    "sionna-rt": "2.2.1",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "torch": "2.6.0+cu124",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "osmnx": "2.2.0",
+    "geopandas": "1.2.1",
+    "trimesh": "5.2.2",
+    "shapely": "2.2.0",
+    "gymnasium": "1.1.1",
+    "stable-baselines3": "2.6.0",
+    "matplotlib": "3.11.2"
+  }
+}

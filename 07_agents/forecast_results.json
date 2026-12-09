@@ -1,0 +1,32 @@
+{
+  "big": {
+    "mae_ai": 20.552877775572973,
+    "mae_persistence": 34.87115127175368,
+    "mae_ai_busiest_quarter": 38.615946188484564,
+    "mae_persistence_busiest_quarter": 52.996
+  },
+  "surprise": {
+    "mae_ai": 14.090456414641984,
+    "mae_persistence": 24.789491298527444,
+    "mae_ai_busiest_quarter": 25.58251506643333,
+    "mae_persistence_busiest_quarter": 41.06989247311828
+  },
+  "test": {
+    "mae_ai": 12.351792850825664,
+    "mae_persistence": 23.703480589022757,
+    "mae_ai_busiest_quarter": 20.694344776666426,
+    "mae_persistence_busiest_quarter": 39.469251336898395
+  },
+  "train": {
+    "mae_ai": 11.689204089403635,
+    "mae_persistence": 24.542140785363678,
+    "mae_ai_busiest_quarter": 20.180094286976686,
+    "mae_persistence_busiest_quarter": 39.20431188561216
+  },
+  "weekday": {
+    "mae_ai": 5.082583161993692,
+    "mae_persistence": 3.959170013386881,
+    "mae_ai_busiest_quarter": 7.259429708374502,
+    "mae_persistence_busiest_quarter": 4.626666666666667
+  }
+}

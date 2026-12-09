@@ -1,0 +1,19 @@
+{
+  "n_points": 400,
+  "pairs_compared": 1121,
+  "pathgain_err_db": {
+    "mean": -2.717117279888027,
+    "median": 0.06376711416226044,
+    "std": 13.927708724882693,
+    "mae": 6.521060458933402,
+    "p90_abs": 17.379892796599563
+  },
+  "serving_cell_agreement_pct": 82.0,
+  "sinr_err_db": {
+    "median": 0.8624680972670138,
+    "mae": 5.657004180194463,
+    "p90_abs": 13.269128966317233
+  },
+  "coverage_agreement_pct": 99.75,
+  "note": "Radio map = 5 m cell average; PathSolver = exact point. Differences include small-scale position effects, so this is an upper bound on table error at a given point."
+}

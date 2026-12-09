@@ -1,0 +1,39 @@
+{
+  "area": "Downtown Austin: Convention Center, East 6th St, Rainey St, Congress Ave",
+  "crs": "EPSG:32614",
+  "origin_utm": [
+    621111.0053402473,
+    3348599.1315307785
+  ],
+  "center_latlon": [
+    30.263,
+    -97.741
+  ],
+  "half_size_m": 520,
+  "num_buildings": 311,
+  "num_triangles": 10780,
+  "height_sources": {
+    "coa_2013": 203,
+    "default": 78,
+    "osm_levels": 13,
+    "osm_for_coa": 8,
+    "osm_height": 7,
+    "osm_building_part": 2
+  },
+  "height_stats_m": {
+    "count": 311.0,
+    "mean": 22.169446945337622,
+    "std": 36.44989412516898,
+    "min": 4.0,
+    "25%": 7.342632,
+    "50%": 12.0,
+    "75%": 14.572488,
+    "max": 315.0
+  },
+  "water_area_m2": 128022.38444248622,
+  "num_street_segments": 206,
+  "data": [
+    "(c) OpenStreetMap contributors, ODbL",
+    "City of Austin Open Data: Building Footprints Year 2013 (3qcc-8uhz)"
+  ]
+}

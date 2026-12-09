@@ -1,0 +1,16 @@
+# Tested with Python 3.12 on Windows 11, NVIDIA RTX 4070 Laptop GPU (CUDA 12.4)
+sionna-rt==2.2.1
+mitsuba==3.9.1
+drjit==1.5.0
+torch==2.6.0          # install the CUDA build from https://pytorch.org if you want GPU; PPO here runs on CPU
+numpy==2.5.5
+scikit-learn==1.9.1
+gymnasium==1.1.1
+stable-baselines3==2.6.0
+matplotlib==3.11.2
+osmnx==2.2.0
+geopandas==1.2.1
+shapely==2.2.0
+trimesh==5.2.2
+pandas==3.1.2
+PyYAML==6.0.4

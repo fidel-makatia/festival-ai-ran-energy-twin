@@ -1,0 +1,11 @@
+__pycache__/
+*.npz
+*.zip
+01_scene/coa_cache/
+01_scene/osm_cache/
+01_scene/austin/meshes/
+*.log
+*.blend
+*.blend1
+10_video/renders*/
+10_video/out*/

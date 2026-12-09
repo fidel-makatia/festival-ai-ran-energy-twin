@@ -1,0 +1,101 @@
+# P2 - AI energy saving and surge control for a festival week in downtown Austin. SIMULATION ONLY, synthetic crowds.
+# AODT fallback: NVIDIA Aerial Omniverse Digital Twin needs a supported data-centre GPU and Linux; this runs on
+# Sionna RT radio maps + a fast surrogate environment (the brief's documented fallback).
+seed: 12
+
+area:
+  name: "Downtown Austin: Convention Center, East 6th St, Rainey St, Congress Ave"
+  center_lat: 30.2630
+  center_lon: -97.7410
+  half_size_m: 520
+  default_building_height_m: 12.0
+  level_height_m: 3.5
+  min_building_height_m: 4.0
+
+scene:
+  dir: "01_scene/austin"
+  building_material: "concrete"
+  building_thickness_m: 0.3
+  ground_material: "medium_dry_ground"
+  water_material: "wet_ground"
+
+network:
+  band: {frequency_hz: 3.6e+9, bandwidth_hz: 100.0e+6, noise_figure_db: 7.0}
+  macro:                      # always on (coverage layer); tilt is controllable
+    targets_xy: [[-300, 250], [280, 230], [-250, -260], [300, -250], [230, 390]]   # 5th site: East 6th coverage gap
+    min_roof_m: 25
+    max_roof_m: 90
+    snap_radius_m: 150
+    mast_above_roof_m: 3.0
+    fallback_pole_height_m: 35.0
+    sector_azimuths_deg: [0, 120, 240]
+    tilts_deg: [2, 4, 6, 8, 10]   # controllable per sector (brief: {2,4,6,8,10})
+    tx_power_dbm: 46.0
+    array: {rows: 4, cols: 8, pattern: "tr38901"}
+  small:                      # can sleep; street-level poles at the event hot spots
+    height_m: 8.0
+    tx_power_dbm: 33.0
+    array: {rows: 2, cols: 2, pattern: "tr38901"}
+    tilt_deg: 10
+    per_hotspot: {convention_center: 4, east_6th: 3, rainey: 3, congress_ave: 2, second_street: 2}   # 14 small cells
+  ue_height_m: 1.5
+
+ray_tracing:
+  cell_size_m: 5.0
+  max_depth: 3
+  samples_per_tx: 3000000
+  diffraction: true
+  refraction: false
+
+traffic:
+  step_min: 5
+  base_users_per_km2: 3000    # residents / office workers / visitors outdoors, with a daily profile
+  hotspots:                   # name, local xy (m) from real landmark coordinates, radius (m)
+    convention_center: [[124, 68], 110]
+    east_6th: [[260, 455], 85]
+    rainey: [[197, -419], 70]
+    congress_ave: [[-196, 330], 70]
+    second_street: [[-430, 194], 70]
+
+power:                        # structure follows 3GPP TR 38.864 (load-dependent active power; light / deep sleep with
+                              # wake-up delay). The relative VALUES are this project's assumptions, not the TR tables.
+                              # Wake-up delays model whole-cell switch-off at the 5-min control level, not symbol sleep.
+  small_full_load_w: 200      # absolute scale for kWh reporting (assumed)
+  small_active_idle: 0.45     # relative to full-load power = 1.0
+  small_active_slope: 0.55
+  small_light_sleep: 0.25     # wake-up within one step
+  small_deep_sleep: 0.05      # wake-up takes 2 steps (10 min): needs prediction
+  macro_active_idle: 0.6
+  macro_active_slope: 0.4
+  macro_to_small_ratio: 8.0   # one macro sector draws 8x a small cell at full load
+
+qos:
+  min_user_mbps: 5.0          # DL: every active user wants >= 5 Mbps (browsing / streaming)
+  min_ul_mbps: 2.0            # UL: users uploading live video want >= 2 Mbps
+  outage_target: 0.02
+  coverage_sinr_db: -6.0      # below this a user is out of coverage (0 Mbps)
+
+link:                         # 3GPP-style truncated Shannon (TR 36.942 A.1), instead of MATLAB link tables
+  alpha: 0.6
+  se_max_bps_hz: 5.5
+  dl_fraction: 0.7            # TDD slot split DL / UL
+  ue_power_dbm: 23.0
+  ul_iot_db: [2.0, 6.0]       # UL interference over thermal: [at no load, at full load] of neighbour cells
+  cio_small_db: 3.0           # cell individual offset toward small cells (load balancing)
+  ul_alloc_mhz: 20.0          # UL: a UE's 23 dBm is spread over a 20 MHz allocation (not the whole carrier)
+  dl_duty: 0.10               # share of time an active session is actually transferring (bursty traffic);
+  ul_duty: 0.30               # QoS = getting the target rate during those bursts
+
+crowd:                        # synthetic festival day 06:00-03:00 (252 x 5 min); see 04_traffic/crowd.py
+  start_hour: 6
+  steps: 252
+  active_background: 0.08
+  active_event: 0.12
+  uploader_background: 0.05
+  uploader_event: 0.25
+  days: {train: 24, test: 6, weekday: 2, surprise: 2, big: 2}
+
+rl:
+  algo: "PPO"
+  timesteps: 600000
+  n_envs: 8
